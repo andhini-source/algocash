@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algocash - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .icon-dashboard::before { content: "🏠"; }
+        .icon-income::before { content: "➕"; }
+        .icon-expense::before { content: "➖"; }
+        .icon-category::before { content: "🏷️"; }
+        .icon-report::before { content: "📋"; }
+        .icon-total-income::before { content: "💸"; }
+        .icon-total-expense::before { content: "🔥"; }
+        .icon-balance::before { content: "💰"; }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <header class="topbar">
+            <div class="app-logo">Algocash</div>
+        </header>
+
+        <div class="main-layout">
+            
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" data-target="dashboard-content">
+                        <span class="icon-dashboard"></span> Dashboard
+                    </a>
+                    <a href="#" class="nav-item" data-target="income-page">
+                        <span class="icon-income"></span> Pendapatan
+                    </a>
+                    <a href="#" class="nav-item" data-target="expense-page">
+                        <span class="icon-expense"></span> Pengeluaran
+                    </a>
+                    <a href="#" class="nav-item" data-target="category-page">
+                        <span class="icon-category"></span> Kategori
+                    </a>
+                    <a href="#" class="nav-item" data-target="report-page">
+                        <span class="icon-report"></span> Laporan
+                    </a>
+                </nav>
+            </aside>
+
+            <main class="content-area">
+                <h1 class="page-title" id="dashboard-title">Dashboard</h1>
+
+                <div id="income-page" class="hidden">
+                    <h1 class="page-title">Input Pendapatan Baru</h1>
+                    <div class="input-form-container">
+                        <form id="income-form">
+                            <div class="form-group">
+                                <label for="income-amount">Jumlah (Rp)</label>
+                                <input type="number" id="income-amount" required placeholder="Contoh: 1500000">
+                            </div>
+                            <div class="form-group">
+                                <label for="income-category">Kategori</label>
+                                <select id="income-category" required>
+                                    <option value="" disabled selected>Pilih Kategori</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="income-description">Keterangan</label>
+                                <input type="text" id="income-description" required placeholder="Contoh: Gaji bulan November">
+                            </div>
+                            <div class="form-group">
+                                <label for="income-date">Tanggal</label>
+                                <input type="date" id="income-date" value="2025-11-20" required>
+                            </div>
+                            <button type="submit" class="btn btn-submit btn-income">Simpan Pendapatan</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="expense-page" class="hidden">
+                    <h1 class="page-title">Input Pengeluaran Baru</h1>
+                    <div class="input-form-container">
+                        <form id="expense-form">
+                            <div class="form-group">
+                                <label for="expense-amount">Jumlah (Rp)</label>
+                                <input type="number" id="expense-amount" required placeholder="Contoh: 50000">
+                            </div>
+                            <div class="form-group">
+                                <label for="expense-category">Kategori</label>
+                                <select id="expense-category" required>
+                                    <option value="" disabled selected>Pilih Kategori</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="expense-description">Keterangan</label>
+                                <input type="text" id="expense-description" required placeholder="Contoh: Beli bensin motor">
+                            </div>
+                            <div class="form-group">
+                                <label for="expense-date">Tanggal</label>
+                                <input type="date" id="expense-date" value="2025-11-20" required>
+                            </div>
+                            <button type="submit" class="btn btn-submit btn-expense">Simpan Pengeluaran</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="category-page" class="hidden">
+                    <h1 class="page-title">Kelola Kategori</h1>
+
+                    <div class="input-form-container" style="max-width: 400px;">
+                        <h3>Tambah Kategori Baru</h3>
+                        <form id="category-form">
+                            <div class="form-group">
+                                <label for="new-category-name">Nama Kategori</label>
+                                <input type="text" id="new-category-name" required placeholder="Contoh: Transportasi, Investasi">
+                            </div>
+                            <div class="form-group">
+                                <label for="new-category-type">Tipe</label>
+                                <select id="new-category-type" required>
+                                    <option value="" disabled selected>Pilih Tipe</option>
+                                    <option value="expense">Pengeluaran</option>
+                                    <option value="income">Pendapatan</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-submit btn-income">Tambah Kategori</button>
+                        </form>
+                    </div>
+
+                    <section class="recent-transactions-section" style="margin-top: 30px;">
+                        <h2>Daftar Kategori Aktif</h2>
+                        <table class="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Tipe</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="category-list-body">
+                                </tbody>
+                        </table>
+                    </section>
+                </div>
+                
+                <div id="report-page" class="hidden">
+                    <h1 class="page-title">Laporan Keuangan Bulanan</h1>
+                    
+                    <div class="input-form-container" style="max-width: 300px; margin-left: 0;">
+                        <div class="form-group">
+                            <label for="report-month-select">Pilih Periode Laporan</label>
+                            <select id="report-month-select" required>
+                                <option value="" disabled selected>Pilih Bulan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <section id="monthly-summary" class="summary-cards" style="display: none; margin-top: 20px;">
+                        <div class="card income-card">
+                            <div class="card-header"><span class="icon-total-income card-icon"></span> Total Pemasukan Bulan Ini</div>
+                            <div class="card-body" id="report-total-income">Rp 0</div>
+                        </div>
+                        <div class="card expense-card">
+                            <div class="card-header"><span class="icon-total-expense card-icon"></span> Total Pengeluaran Bulan Ini</div>
+                            <div class="card-body" id="report-total-expense">Rp 0</div>
+                        </div>
+                        <div class="card balance-card">
+                            <div class="card-header"><span class="icon-balance card-icon"></span> Saldo Bersih Bulan Ini</div>
+                            <div class="card-body" id="report-net-balance">Rp 0</div>
+                        </div>
+                    </section>
+                    
+                    <section class="recent-transactions-section report-section" style="margin-top: 30px;">
+                        <h2>Ringkasan Total Pengeluaran per Kategori</h2>
+                        <div id="expense-category-summary-container">
+                            <p style="text-align: center; color: #6c757d;">Pilih bulan untuk melihat ringkasan pengeluaran.</p>
+                        </div>
+                    </section>
+                </div>
+
+
+                <div id="dashboard-content">
+
+                    <section class="summary-cards">
+                        <div class="card income-card">
+                            <div class="card-header">
+                                <span class="icon-total-income card-icon"></span> Total Pemasukan
+                            </div>
+                            <div class="card-body" id="total-income">Rp 0</div>
+                        </div>
+
+                        <div class="card expense-card">
+                            <div class="card-header">
+                                <span class="icon-total-expense card-icon"></span> Total Pengeluaran
+                            </div>
+                            <div class="card-body" id="total-expense">Rp 0</div>
+                        </div>
+
+                        <div class="card balance-card">
+                            <div class="card-header">
+                                <span class="icon-balance card-icon"></span> Saldo Akhir
+                            </div>
+                            <div class="card-body" id="final-balance">Rp 0</div>
+                        </div>
+                    </section>
+
+                    <section class="recent-transactions-section">
+                        <h2>Riwayat Transaksi</h2>
+
+                        <table class="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Kategori</th>
+                                    <th>Keterangan</th>
+                                    <th class="text-right">Jumlah</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-list-body">
+                                </tbody>
+                        </table>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
